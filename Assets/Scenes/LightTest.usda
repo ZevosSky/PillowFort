@@ -1,0 +1,160 @@
+#usda 1.0
+(
+    defaultPrim = "LightTest"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "LightTest"
+{
+    def Scope "Materials"
+    {
+        def Material "Grey"
+        {
+            token outputs:surface.connect = </LightTest/Materials/Grey/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.5, 0.5, 0.5)
+                float inputs:roughness = 0.6
+                token outputs:surface
+            }
+        }
+
+        def Material "Polished"
+        {
+            token outputs:surface.connect = </LightTest/Materials/Polished/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.5, 0.5, 0.5)
+                float inputs:roughness = 0.15
+                token outputs:surface
+            }
+        }
+    }
+
+    def Mesh "Floor" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(-10, 0, 10), (10, 0, 10), (10, 0, -10), (-10, 0, -10)]
+        texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </LightTest/Materials/Grey>
+    }
+
+    def Camera "Camera"
+    {
+        float focalLength = 24
+        float verticalAperture = 24
+        float2 clippingRange = (0.1, 100)
+        double3 xformOp:translate = (0, 3, 9)
+        float xformOp:rotateX = -15
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+    }
+
+    def Sphere "SphereA" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.75
+        double3 xformOp:translate = (-3, 0.75, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </LightTest/Materials/Polished>
+    }
+
+    def Sphere "SphereB" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.75
+        double3 xformOp:translate = (0, 0.75, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </LightTest/Materials/Polished>
+    }
+
+    def Sphere "SphereC" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.75
+        double3 xformOp:translate = (3, 0.75, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </LightTest/Materials/Polished>
+    }
+
+    # The sun: irradiance 2, from above and to the right, travelling along its -Z.
+    def DistantLight "Sun"
+    {
+        float inputs:intensity = 2
+        bool inputs:normalize = 1
+        float3 xformOp:rotateXYZ = (-60, 30, 0)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+
+    # A warm point light: radiant intensity 40 / 4 = 10, at 2700 K.
+    def SphereLight "Bulb"
+    {
+        float inputs:intensity = 40
+        bool inputs:normalize = 1
+        float inputs:radius = 0.1
+        bool inputs:enableColorTemperature = 1
+        float inputs:colorTemperature = 2700
+        double3 xformOp:translate = (-3, 2.5, 1.5)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    # A blue spot pointing straight down at the floor: a 20-degree cone, softened by 30%.
+    def SphereLight "Spot" (
+        prepend apiSchemas = ["ShapingAPI"]
+    )
+    {
+        color3f inputs:color = (0.4, 0.6, 1)
+        float inputs:intensity = 200
+        bool inputs:normalize = 1
+        float inputs:radius = 0.05
+        float inputs:shaping:cone:angle = 20
+        float inputs:shaping:cone:softness = 0.3
+        float3 xformOp:rotateXYZ = (-90, 0, 0)
+        double3 xformOp:translate = (0, 4, 3)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+    }
+
+    # A 2 x 1 m panel facing the spheres from the front, warm orange.
+    def RectLight "Panel"
+    {
+        color3f inputs:color = (1, 0.55, 0.3)
+        float inputs:intensity = 12
+        bool inputs:normalize = 1
+        float inputs:width = 2
+        float inputs:height = 1
+        double3 xformOp:translate = (3, 1.5, 4)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    # A disk light lying on its back below SphereC's front right, shining up at its underside.
+    def DiskLight "Disk"
+    {
+        color3f inputs:color = (0.5, 1, 0.5)
+        float inputs:intensity = 5
+        bool inputs:normalize = 1
+        float inputs:radius = 0.3
+        float3 xformOp:rotateXYZ = (90, 0, 0)
+        double3 xformOp:translate = (3.9, 0.05, 0.6)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+    }
+
+    # A dim blue sky: ambient luminance about 0.06.
+    def DomeLight "Sky"
+    {
+        color3f inputs:color = (0.6, 0.75, 1)
+        float inputs:intensity = 0.08
+    }
+}

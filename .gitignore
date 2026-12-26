@@ -1,0 +1,29 @@
+
+# Generated build output
+/Build/
+
+# Visual Studio local state
+/.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.VC.opendb
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Editor state
+.idea/
+.vscode/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# make_island.py --quick previews, which nothing loads
+Assets/Terrain/Island/*Quick.png

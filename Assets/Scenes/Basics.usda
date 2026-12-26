@@ -1,0 +1,54 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "World"
+{
+    def Camera "Camera"
+    {
+        float focalLength = 24
+        float verticalAperture = 24
+        float2 clippingRange = (0.1, 100)
+        double3 xformOp:translate = (0, 1.5, 6)
+        float xformOp:rotateX = -10
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+    }
+
+    def Cube "Ground"
+    {
+        double size = 1
+        double3 xformOp:translate = (0, -0.05, 0)
+        float3 xformOp:scale = (10, 0.1, 10)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Xform "Turntable"
+    {
+        float xformOp:rotateY = 45
+        uniform token[] xformOpOrder = ["xformOp:rotateY"]
+
+        def Cube "Box"
+        {
+            double size = 1
+            double3 xformOp:translate = (-1.2, 0.5, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Mirror"
+        {
+            double3 xformOp:translate = (1.2, 0, 0)
+            float3 xformOp:scale = (-1, 1, 1)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+
+            def Sphere "Ball"
+            {
+                double radius = 0.6
+                double3 xformOp:translate = (0, 0.6, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+}

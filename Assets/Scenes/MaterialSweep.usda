@@ -1,0 +1,244 @@
+#usda 1.0
+(
+    defaultPrim = "MaterialSweep"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "MaterialSweep"
+{
+    def Scope "Materials"
+    {
+        def Material "Plastic0"
+        {
+            token outputs:surface.connect = </MaterialSweep/Materials/Plastic0/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.6, 0.6, 0.6)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.0
+                token outputs:surface
+            }
+        }
+        def Material "Plastic1"
+        {
+            token outputs:surface.connect = </MaterialSweep/Materials/Plastic1/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.6, 0.6, 0.6)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.25
+                token outputs:surface
+            }
+        }
+        def Material "Plastic2"
+        {
+            token outputs:surface.connect = </MaterialSweep/Materials/Plastic2/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.6, 0.6, 0.6)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+        def Material "Plastic3"
+        {
+            token outputs:surface.connect = </MaterialSweep/Materials/Plastic3/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.6, 0.6, 0.6)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 0.75
+                token outputs:surface
+            }
+        }
+        def Material "Plastic4"
+        {
+            token outputs:surface.connect = </MaterialSweep/Materials/Plastic4/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.6, 0.6, 0.6)
+                float inputs:metallic = 0.0
+                float inputs:roughness = 1.0
+                token outputs:surface
+            }
+        }
+        def Material "Gold0"
+        {
+            token outputs:surface.connect = </MaterialSweep/Materials/Gold0/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0, 0.77, 0.34)
+                float inputs:metallic = 1.0
+                float inputs:roughness = 0.0
+                token outputs:surface
+            }
+        }
+        def Material "Gold1"
+        {
+            token outputs:surface.connect = </MaterialSweep/Materials/Gold1/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0, 0.77, 0.34)
+                float inputs:metallic = 1.0
+                float inputs:roughness = 0.25
+                token outputs:surface
+            }
+        }
+        def Material "Gold2"
+        {
+            token outputs:surface.connect = </MaterialSweep/Materials/Gold2/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0, 0.77, 0.34)
+                float inputs:metallic = 1.0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+        def Material "Gold3"
+        {
+            token outputs:surface.connect = </MaterialSweep/Materials/Gold3/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0, 0.77, 0.34)
+                float inputs:metallic = 1.0
+                float inputs:roughness = 0.75
+                token outputs:surface
+            }
+        }
+        def Material "Gold4"
+        {
+            token outputs:surface.connect = </MaterialSweep/Materials/Gold4/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0, 0.77, 0.34)
+                float inputs:metallic = 1.0
+                float inputs:roughness = 1.0
+                token outputs:surface
+            }
+        }
+    }
+
+    def Sphere "Plastic0Sphere" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.4
+        double3 xformOp:translate = (-2.0, 0.5, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </MaterialSweep/Materials/Plastic0>
+    }
+    def Sphere "Plastic1Sphere" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.4
+        double3 xformOp:translate = (-1.0, 0.5, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </MaterialSweep/Materials/Plastic1>
+    }
+    def Sphere "Plastic2Sphere" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.4
+        double3 xformOp:translate = (0.0, 0.5, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </MaterialSweep/Materials/Plastic2>
+    }
+    def Sphere "Plastic3Sphere" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.4
+        double3 xformOp:translate = (1.0, 0.5, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </MaterialSweep/Materials/Plastic3>
+    }
+    def Sphere "Plastic4Sphere" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.4
+        double3 xformOp:translate = (2.0, 0.5, 0.0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </MaterialSweep/Materials/Plastic4>
+    }
+    def Sphere "Gold0Sphere" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.4
+        double3 xformOp:translate = (-2.0, 0.5, -1.25)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </MaterialSweep/Materials/Gold0>
+    }
+    def Sphere "Gold1Sphere" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.4
+        double3 xformOp:translate = (-1.0, 0.5, -1.25)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </MaterialSweep/Materials/Gold1>
+    }
+    def Sphere "Gold2Sphere" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.4
+        double3 xformOp:translate = (0.0, 0.5, -1.25)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </MaterialSweep/Materials/Gold2>
+    }
+    def Sphere "Gold3Sphere" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.4
+        double3 xformOp:translate = (1.0, 0.5, -1.25)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </MaterialSweep/Materials/Gold3>
+    }
+    def Sphere "Gold4Sphere" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        double radius = 0.4
+        double3 xformOp:translate = (2.0, 0.5, -1.25)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        rel material:binding = </MaterialSweep/Materials/Gold4>
+    }
+
+    def Camera "Camera"
+    {
+        float focalLength = 24
+        float verticalAperture = 24
+        float2 clippingRange = (0.1, 100)
+        double3 xformOp:translate = (0, 2, 6.5)
+        float xformOp:rotateX = -12
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+    }
+}

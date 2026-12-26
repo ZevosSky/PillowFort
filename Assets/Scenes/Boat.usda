@@ -1,0 +1,80 @@
+#usda 1.0
+(
+    defaultPrim = "Boat"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Boat"
+{
+    def Scope "Materials"
+    {
+        def Material "Hull"
+        {
+            token outputs:surface.connect = </Boat/Materials/Hull/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.80, 0.80, 0.78)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+        def Material "Deck"
+        {
+            token outputs:surface.connect = </Boat/Materials/Deck/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.45, 0.30, 0.18)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+        def Material "Cabin"
+        {
+            token outputs:surface.connect = </Boat/Materials/Cabin/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.55, 0.62, 0.70)
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+    }
+
+    def Mesh "Hull" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform token subdivisionScheme = "none"
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 7]
+        int[] faceVertexIndices = [0, 7, 8, 1, 1, 8, 9, 2, 2, 9, 10, 3, 3, 10, 11, 4, 4, 11, 12, 5, 5, 12, 13, 6, 6, 13, 7, 0, 13, 12, 11, 10, 9, 8, 7]
+        point3f[] points = [(-1.2000, 0.8500, 3.0000), (1.2000, 0.8500, 3.0000), (1.2000, 0.8500, 0.0000), (1.0000, 0.8500, -1.8000), (0.0000, 0.8500, -3.2000), (-1.0000, 0.8500, -1.8000), (-1.2000, 0.8500, 0.0000), (-0.8400, -0.2500, 3.0000), (0.8400, -0.2500, 3.0000), (0.8400, -0.2500, 0.0000), (0.7000, -0.2500, -1.8000), (0.0000, -0.2500, -2.4000), (-0.7000, -0.2500, -1.8000), (-0.8400, -0.2500, 0.0000)]
+        rel material:binding = </Boat/Materials/Hull>
+    }
+    def Mesh "Deck" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform token subdivisionScheme = "none"
+        int[] faceVertexCounts = [7]
+        int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6]
+        point3f[] points = [(-1.2000, 0.8500, 3.0000), (1.2000, 0.8500, 3.0000), (1.2000, 0.8500, 0.0000), (1.0000, 0.8500, -1.8000), (0.0000, 0.8500, -3.2000), (-1.0000, 0.8500, -1.8000), (-1.2000, 0.8500, 0.0000), (-0.8400, -0.2500, 3.0000), (0.8400, -0.2500, 3.0000), (0.8400, -0.2500, 0.0000), (0.7000, -0.2500, -1.8000), (0.0000, -0.2500, -2.4000), (-0.7000, -0.2500, -1.8000), (-0.8400, -0.2500, 0.0000)]
+        rel material:binding = </Boat/Materials/Deck>
+    }
+    def Mesh "Cabin" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform token subdivisionScheme = "none"
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [0, 1, 2, 3, 5, 4, 7, 6, 4, 0, 3, 7, 1, 5, 6, 2, 3, 2, 6, 7, 4, 5, 1, 0]
+        point3f[] points = [(-0.7000, 0.8500, 1.6000), (0.7000, 0.8500, 1.6000), (0.7000, 1.8500, 1.6000), (-0.7000, 1.8500, 1.6000), (-0.7000, 0.8500, -0.4000), (0.7000, 0.8500, -0.4000), (0.7000, 1.8500, -0.4000), (-0.7000, 1.8500, -0.4000)]
+        rel material:binding = </Boat/Materials/Cabin>
+    }
+}

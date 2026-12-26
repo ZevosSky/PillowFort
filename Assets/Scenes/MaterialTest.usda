@@ -1,0 +1,260 @@
+#usda 1.0
+(
+    defaultPrim = "MaterialTest"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "MaterialTest"
+{
+    def Scope "Materials"
+    {
+        # Diffuse color from a tiled texture: the mipmap test.
+        def Material "Checker"
+        {
+            token outputs:surface.connect = </MaterialTest/Materials/Checker/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </MaterialTest/Materials/Checker/Albedo.outputs:rgb>
+                float inputs:roughness = 0.9
+                token outputs:surface
+            }
+
+            def Shader "Albedo"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @Textures/Checker.png@
+                token inputs:sourceColorSpace = "sRGB"
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float2 inputs:st.connect = </MaterialTest/Materials/Checker/TexCoord.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        # Emission only, from an 8-bit RGBA texture marked "auto": the color check. A black metal
+        # reflects nothing at all, so what reaches the screen is exactly the texture.
+        def Material "GreyBands"
+        {
+            token outputs:surface.connect = </MaterialTest/Materials/GreyBands/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0, 0, 0)
+                float inputs:metallic = 1
+                color3f inputs:emissiveColor.connect = </MaterialTest/Materials/GreyBands/Bands.outputs:rgb>
+                token outputs:surface
+            }
+
+            def Shader "Bands"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @Textures/GreyBands.png@
+                token inputs:sourceColorSpace = "auto"
+                token inputs:wrapS = "clamp"
+                token inputs:wrapT = "clamp"
+                float2 inputs:st.connect = </MaterialTest/Materials/GreyBands/TexCoord.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        # A constant grey with a normal map: the tangent test.
+        def Material "Bumps"
+        {
+            token outputs:surface.connect = </MaterialTest/Materials/Bumps/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.5, 0.5, 0.5)
+                float inputs:roughness = 0.4
+                normal3f inputs:normal.connect = </MaterialTest/Materials/Bumps/Normal.outputs:rgb>
+                token outputs:surface
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @Textures/Bumps.png@
+                token inputs:sourceColorSpace = "raw"
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float4 inputs:scale = (2, 2, 2, 1)
+                float4 inputs:bias = (-1, -1, -1, 0)
+                float2 inputs:st.connect = </MaterialTest/Materials/Bumps/TexCoord.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        # Color and alpha from one sRGB texture; alpha below 0.5 is cut away.
+        def Material "Leaf"
+        {
+            token outputs:surface.connect = </MaterialTest/Materials/Leaf/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </MaterialTest/Materials/Leaf/Image.outputs:rgb>
+                float inputs:opacity.connect = </MaterialTest/Materials/Leaf/Image.outputs:a>
+                float inputs:opacityThreshold = 0.5
+                token outputs:surface
+            }
+
+            def Shader "Image"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @Textures/Leaf.png@
+                token inputs:sourceColorSpace = "sRGB"
+                token inputs:wrapS = "clamp"
+                token inputs:wrapT = "clamp"
+                float2 inputs:st.connect = </MaterialTest/Materials/Leaf/TexCoord.outputs:result>
+                float3 outputs:rgb
+                float outputs:a
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        # A texture that does not exist: the importer must say so and use the fallback.
+        def Material "Missing"
+        {
+            token outputs:surface.connect = </MaterialTest/Materials/Missing/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </MaterialTest/Materials/Missing/Image.outputs:rgb>
+                token outputs:surface
+            }
+
+            def Shader "Image"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @Textures/DoesNotExist.png@
+                float4 inputs:fallback = (1, 0, 1, 1)
+                float2 inputs:st.connect = </MaterialTest/Materials/Missing/TexCoord.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+    }
+
+    # The view the exit check describes: the panels ahead, the floor running away below them.
+    def Camera "Camera"
+    {
+        float focalLength = 24
+        float verticalAperture = 24
+        float2 clippingRange = (0.1, 200)
+        double3 xformOp:translate = (0, 2, 10)
+        float xformOp:rotateX = -3
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+    }
+
+    # 40 x 40 m, the checker repeated 20 times each way.
+    def Mesh "Floor" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(-20, 0, 20), (20, 0, 20), (20, 0, -20), (-20, 0, -20)]
+        texCoord2f[] primvars:st = [(0, 0), (20, 0), (20, 20), (0, 20)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </MaterialTest/Materials/Checker>
+    }
+
+    # Each panel below is a quad in the XY plane facing +Z, standing on the floor.
+    def Mesh "GreyBandsPanel" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(-4, 2.5, 0), (4, 2.5, 0), (4, 3.5, 0), (-4, 3.5, 0)]
+        texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </MaterialTest/Materials/GreyBands>
+    }
+
+    def Mesh "BumpsPanel" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(-4, 0.25, 0), (-1.75, 0.25, 0), (-1.75, 2.25, 0), (-4, 2.25, 0)]
+        texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </MaterialTest/Materials/Bumps>
+    }
+
+    def Mesh "LeafPanel" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform bool doubleSided = 1
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(-1.5, 0.25, 0), (2.5, 0.25, 0), (2.5, 2.25, 0), (-1.5, 2.25, 0)]
+        texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </MaterialTest/Materials/Leaf>
+    }
+
+    def Mesh "MissingPanel" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(2.75, 0.25, 0), (4, 0.25, 0), (4, 2.25, 0), (2.75, 2.25, 0)]
+        texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </MaterialTest/Materials/Missing>
+    }
+}
