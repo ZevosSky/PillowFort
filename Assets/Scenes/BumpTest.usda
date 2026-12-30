@@ -1,0 +1,311 @@
+#usda 1.0
+(
+    defaultPrim = "BumpTest"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "BumpTest"
+{
+    # Written by make_bump_test.py for Chapter 15. An oak's trunk, 1.5 m round, and two boards with the same
+    # bark. BarkPainted brings the normals that the bark was painted from; OakTrunk and BarkGuess have only
+    # its color.
+    # Further right two small boards with sixteen half balls each: DomesGiven brings their normals, too, and
+    # DomesHeights only their heights, as a color. One texel of theirs is 1 mm.
+
+    def Scope "Materials"
+    {
+        def Material "Bark"
+        {
+            token outputs:surface.connect = </BumpTest/Materials/Bark/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </BumpTest/Materials/Bark/Color.outputs:rgb>
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @Horizon/Plants/Textures/oakbark.png@
+                token inputs:sourceColorSpace = "sRGB"
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float2 inputs:st.connect = </BumpTest/Materials/Bark/TexCoord.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        def Material "BarkPainted"
+        {
+            token outputs:surface.connect = </BumpTest/Materials/BarkPainted/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </BumpTest/Materials/BarkPainted/Color.outputs:rgb>
+                float inputs:roughness = 0.8
+                normal3f inputs:normal.connect = </BumpTest/Materials/BarkPainted/Normal.outputs:rgb>
+                token outputs:surface
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @Horizon/Plants/Textures/oakbark.png@
+                token inputs:sourceColorSpace = "sRGB"
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float2 inputs:st.connect = </BumpTest/Materials/BarkPainted/TexCoord.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @Textures/OakBarkNormal.png@
+                token inputs:sourceColorSpace = "raw"
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float4 inputs:scale = (2, 2, 2, 1)
+                float4 inputs:bias = (-1, -1, -1, 0)
+                float2 inputs:st.connect = </BumpTest/Materials/BarkPainted/TexCoord.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        def Material "DomesGiven"
+        {
+            token outputs:surface.connect = </BumpTest/Materials/DomesGiven/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </BumpTest/Materials/DomesGiven/Color.outputs:rgb>
+                float inputs:roughness = 0.8
+                normal3f inputs:normal.connect = </BumpTest/Materials/DomesGiven/Normal.outputs:rgb>
+                token outputs:surface
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @Textures/DomeHeights.png@
+                token inputs:sourceColorSpace = "raw"
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float2 inputs:st.connect = </BumpTest/Materials/DomesGiven/TexCoord.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @Textures/Bumps.png@
+                token inputs:sourceColorSpace = "raw"
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float4 inputs:scale = (2, 2, 2, 1)
+                float4 inputs:bias = (-1, -1, -1, 0)
+                float2 inputs:st.connect = </BumpTest/Materials/DomesGiven/TexCoord.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        def Material "DomesHeights"
+        {
+            token outputs:surface.connect = </BumpTest/Materials/DomesHeights/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </BumpTest/Materials/DomesHeights/Color.outputs:rgb>
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @Textures/DomeHeights.png@
+                token inputs:sourceColorSpace = "raw"
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float2 inputs:st.connect = </BumpTest/Materials/DomesHeights/TexCoord.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        def Material "Wood"
+        {
+            token outputs:surface.connect = </BumpTest/Materials/Wood/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.42, 0.3, 0.18)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "Floor"
+        {
+            token outputs:surface.connect = </BumpTest/Materials/Floor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.3, 0.3, 0.3)
+                float inputs:roughness = 0.9
+                token outputs:surface
+            }
+        }
+    }
+
+    def Camera "Trunk"
+    {
+        float focalLength = 35
+        float verticalAperture = 24
+        float2 clippingRange = (0.05, 100)
+        double3 xformOp:translate = (0.6, 0.62, 2.2)
+        float xformOp:rotateX = -2
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+    }
+
+    def Camera "Domes"
+    {
+        float focalLength = 35
+        float verticalAperture = 24
+        float2 clippingRange = (0.05, 100)
+        double3 xformOp:translate = (5.249, 0.628, 1.02)
+        float xformOp:rotateX = 0
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+    }
+
+    def Mesh "Floor" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(-3.5, 0, 6), (8.5, 0, 6), (8.5, 0, -6), (-3.5, 0, -6)]
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </BumpTest/Materials/Floor>
+    }
+
+    def Mesh "OakTrunk" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [0, 1, 34, 33, 1, 2, 35, 34, 2, 3, 36, 35, 3, 4, 37, 36, 4, 5, 38, 37, 5, 6, 39, 38, 6, 7, 40, 39, 7, 8, 41, 40, 8, 9, 42, 41, 9, 10, 43, 42, 10, 11, 44, 43, 11, 12, 45, 44, 12, 13, 46, 45, 13, 14, 47, 46, 14, 15, 48, 47, 15, 16, 49, 48, 16, 17, 50, 49, 17, 18, 51, 50, 18, 19, 52, 51, 19, 20, 53, 52, 20, 21, 54, 53, 21, 22, 55, 54, 22, 23, 56, 55, 23, 24, 57, 56, 24, 25, 58, 57, 25, 26, 59, 58, 26, 27, 60, 59, 27, 28, 61, 60, 28, 29, 62, 61, 29, 30, 63, 62, 30, 31, 64, 63, 31, 32, 65, 64]
+        point3f[] points = [(0, 0, -1.010884), (0.046649, 0, -1.015478), (0.091506, 0, -1.029085), (0.132846, 0, -1.051182), (0.169081, 0, -1.080919), (0.198818, 0, -1.117154), (0.220915, 0, -1.158494), (0.234522, 0, -1.203351), (0.239116, 0, -1.25), (0.234522, 0, -1.296649), (0.220915, 0, -1.341506), (0.198818, 0, -1.382846), (0.169081, 0, -1.419081), (0.132846, 0, -1.448818), (0.091506, 0, -1.470915), (0.046649, 0, -1.484522), (0, 0, -1.489116), (-0.046649, 0, -1.484522), (-0.091506, 0, -1.470915), (-0.132846, 0, -1.448818), (-0.169081, 0, -1.419081), (-0.198818, 0, -1.382846), (-0.220915, 0, -1.341506), (-0.234522, 0, -1.296649), (-0.239116, 0, -1.25), (-0.234522, 0, -1.203351), (-0.220915, 0, -1.158494), (-0.198818, 0, -1.117154), (-0.169081, 0, -1.080919), (-0.132846, 0, -1.051182), (-0.091506, 0, -1.029085), (-0.046649, 0, -1.015478), (0, 0, -1.010884), (0, 1, -1.010884), (0.046649, 1, -1.015478), (0.091506, 1, -1.029085), (0.132846, 1, -1.051182), (0.169081, 1, -1.080919), (0.198818, 1, -1.117154), (0.220915, 1, -1.158494), (0.234522, 1, -1.203351), (0.239116, 1, -1.25), (0.234522, 1, -1.296649), (0.220915, 1, -1.341506), (0.198818, 1, -1.382846), (0.169081, 1, -1.419081), (0.132846, 1, -1.448818), (0.091506, 1, -1.470915), (0.046649, 1, -1.484522), (0, 1, -1.489116), (-0.046649, 1, -1.484522), (-0.091506, 1, -1.470915), (-0.132846, 1, -1.448818), (-0.169081, 1, -1.419081), (-0.198818, 1, -1.382846), (-0.220915, 1, -1.341506), (-0.234522, 1, -1.296649), (-0.239116, 1, -1.25), (-0.234522, 1, -1.203351), (-0.220915, 1, -1.158494), (-0.198818, 1, -1.117154), (-0.169081, 1, -1.080919), (-0.132846, 1, -1.051182), (-0.091506, 1, -1.029085), (-0.046649, 1, -1.015478), (0, 1, -1.010884)]
+        normal3f[] normals = [(0, 0, 1), (0.19509, 0, 0.980785), (0.382683, 0, 0.92388), (0.55557, 0, 0.83147), (0.707107, 0, 0.707107), (0.83147, 0, 0.55557), (0.92388, 0, 0.382683), (0.980785, 0, 0.19509), (1, 0, 0), (0.980785, 0, -0.19509), (0.92388, 0, -0.382683), (0.83147, 0, -0.55557), (0.707107, 0, -0.707107), (0.55557, 0, -0.83147), (0.382683, 0, -0.92388), (0.19509, 0, -0.980785), (0, 0, -1), (-0.19509, 0, -0.980785), (-0.382683, 0, -0.92388), (-0.55557, 0, -0.83147), (-0.707107, 0, -0.707107), (-0.83147, 0, -0.55557), (-0.92388, 0, -0.382683), (-0.980785, 0, -0.19509), (-1, 0, 0), (-0.980785, 0, 0.19509), (-0.92388, 0, 0.382683), (-0.83147, 0, 0.55557), (-0.707107, 0, 0.707107), (-0.55557, 0, 0.83147), (-0.382683, 0, 0.92388), (-0.19509, 0, 0.980785), (0, 0, 1), (0, 0, 1), (0.19509, 0, 0.980785), (0.382683, 0, 0.92388), (0.55557, 0, 0.83147), (0.707107, 0, 0.707107), (0.83147, 0, 0.55557), (0.92388, 0, 0.382683), (0.980785, 0, 0.19509), (1, 0, 0), (0.980785, 0, -0.19509), (0.92388, 0, -0.382683), (0.83147, 0, -0.55557), (0.707107, 0, -0.707107), (0.55557, 0, -0.83147), (0.382683, 0, -0.92388), (0.19509, 0, -0.980785), (0, 0, -1), (-0.19509, 0, -0.980785), (-0.382683, 0, -0.92388), (-0.55557, 0, -0.83147), (-0.707107, 0, -0.707107), (-0.83147, 0, -0.55557), (-0.92388, 0, -0.382683), (-0.980785, 0, -0.19509), (-1, 0, 0), (-0.980785, 0, 0.19509), (-0.92388, 0, 0.382683), (-0.83147, 0, 0.55557), (-0.707107, 0, 0.707107), (-0.55557, 0, 0.83147), (-0.382683, 0, 0.92388), (-0.19509, 0, 0.980785), (0, 0, 1)] (
+            interpolation = "vertex"
+        )
+        texCoord2f[] primvars:st = [(0, 0), (0.0625, 0), (0.125, 0), (0.1875, 0), (0.25, 0), (0.3125, 0), (0.375, 0), (0.4375, 0), (0.5, 0), (0.5625, 0), (0.625, 0), (0.6875, 0), (0.75, 0), (0.8125, 0), (0.875, 0), (0.9375, 0), (1, 0), (1.0625, 0), (1.125, 0), (1.1875, 0), (1.25, 0), (1.3125, 0), (1.375, 0), (1.4375, 0), (1.5, 0), (1.5625, 0), (1.625, 0), (1.6875, 0), (1.75, 0), (1.8125, 0), (1.875, 0), (1.9375, 0), (2, 0), (0, 0.25), (0.0625, 0.25), (0.125, 0.25), (0.1875, 0.25), (0.25, 0.25), (0.3125, 0.25), (0.375, 0.25), (0.4375, 0.25), (0.5, 0.25), (0.5625, 0.25), (0.625, 0.25), (0.6875, 0.25), (0.75, 0.25), (0.8125, 0.25), (0.875, 0.25), (0.9375, 0.25), (1, 0.25), (1.0625, 0.25), (1.125, 0.25), (1.1875, 0.25), (1.25, 0.25), (1.3125, 0.25), (1.375, 0.25), (1.4375, 0.25), (1.5, 0.25), (1.5625, 0.25), (1.625, 0.25), (1.6875, 0.25), (1.75, 0.25), (1.8125, 0.25), (1.875, 0.25), (1.9375, 0.25), (2, 0.25)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </BumpTest/Materials/Bark>
+    }
+
+    def Mesh "OakTrunkTop" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        int[] faceVertexIndices = [32, 0, 1, 32, 1, 2, 32, 2, 3, 32, 3, 4, 32, 4, 5, 32, 5, 6, 32, 6, 7, 32, 7, 8, 32, 8, 9, 32, 9, 10, 32, 10, 11, 32, 11, 12, 32, 12, 13, 32, 13, 14, 32, 14, 15, 32, 15, 16, 32, 16, 17, 32, 17, 18, 32, 18, 19, 32, 19, 20, 32, 20, 21, 32, 21, 22, 32, 22, 23, 32, 23, 24, 32, 24, 25, 32, 25, 26, 32, 26, 27, 32, 27, 28, 32, 28, 29, 32, 29, 30, 32, 30, 31, 32, 31, 0]
+        point3f[] points = [(0, 1, -1.010884), (0.046649, 1, -1.015478), (0.091506, 1, -1.029085), (0.132846, 1, -1.051182), (0.169081, 1, -1.080919), (0.198818, 1, -1.117154), (0.220915, 1, -1.158494), (0.234522, 1, -1.203351), (0.239116, 1, -1.25), (0.234522, 1, -1.296649), (0.220915, 1, -1.341506), (0.198818, 1, -1.382846), (0.169081, 1, -1.419081), (0.132846, 1, -1.448818), (0.091506, 1, -1.470915), (0.046649, 1, -1.484522), (0, 1, -1.489116), (-0.046649, 1, -1.484522), (-0.091506, 1, -1.470915), (-0.132846, 1, -1.448818), (-0.169081, 1, -1.419081), (-0.198818, 1, -1.382846), (-0.220915, 1, -1.341506), (-0.234522, 1, -1.296649), (-0.239116, 1, -1.25), (-0.234522, 1, -1.203351), (-0.220915, 1, -1.158494), (-0.198818, 1, -1.117154), (-0.169081, 1, -1.080919), (-0.132846, 1, -1.051182), (-0.091506, 1, -1.029085), (-0.046649, 1, -1.015478), (0, 1, -1.25)]
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </BumpTest/Materials/Wood>
+    }
+
+    def Mesh "BarkPainted" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(0.42, 0, 0), (0.82, 0, 0), (0.82, 1, 0), (0.42, 1, 0)]
+        texCoord2f[] primvars:st = [(0, 0), (0.533333, 0), (0.533333, 0.25), (0, 0.25)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </BumpTest/Materials/BarkPainted>
+    }
+
+    def Mesh "BarkGuess" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(0.85, 0, 0), (1.25, 0, 0), (1.25, 1, 0), (0.85, 1, 0)]
+        texCoord2f[] primvars:st = [(0, 0), (0.533333, 0), (0.533333, 0.25), (0, 0.25)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </BumpTest/Materials/Bark>
+    }
+
+    def Mesh "DomesGiven" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(5, 0.5, 0), (5.256, 0.5, 0), (5.256, 0.756, 0), (5, 0.756, 0)]
+        texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </BumpTest/Materials/DomesGiven>
+    }
+
+    def Mesh "DomesHeights" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(5.286, 0.5, 0), (5.542, 0.5, 0), (5.542, 0.756, 0), (5.286, 0.756, 0)]
+        texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </BumpTest/Materials/DomesHeights>
+    }
+}

@@ -1,0 +1,199 @@
+#usda 1.0
+(
+    defaultPrim = "RockTest"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "RockTest"
+{
+    # Written by make_bump_test.py for Chapter 15. One real rock on three boards. Somebody took many photographs
+    # of it and worked out its shape from them. RockMeasured has the color and the measured normals, RockHeights
+    # the measured heights in place of a color, and RockColor only the color. The picture covers 1.2 m.
+
+    def Scope "Materials"
+    {
+        def Material "RockMeasured"
+        {
+            token outputs:surface.connect = </RockTest/Materials/RockMeasured/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </RockTest/Materials/RockMeasured/Color.outputs:rgb>
+                float inputs:roughness = 0.9
+                normal3f inputs:normal.connect = </RockTest/Materials/RockMeasured/Normal.outputs:rgb>
+                token outputs:surface
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @Textures/Rock045Color.png@
+                token inputs:sourceColorSpace = "sRGB"
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float2 inputs:st.connect = </RockTest/Materials/RockMeasured/TexCoord.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @Textures/Rock045Normal.png@
+                token inputs:sourceColorSpace = "raw"
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float4 inputs:scale = (2, 2, 2, 1)
+                float4 inputs:bias = (-1, -1, -1, 0)
+                float2 inputs:st.connect = </RockTest/Materials/RockMeasured/TexCoord.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        def Material "RockHeights"
+        {
+            token outputs:surface.connect = </RockTest/Materials/RockHeights/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </RockTest/Materials/RockHeights/Color.outputs:rgb>
+                float inputs:roughness = 0.9
+                token outputs:surface
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @Textures/Rock045Height.png@
+                token inputs:sourceColorSpace = "raw"
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float2 inputs:st.connect = </RockTest/Materials/RockHeights/TexCoord.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        def Material "RockColor"
+        {
+            token outputs:surface.connect = </RockTest/Materials/RockColor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </RockTest/Materials/RockColor/Color.outputs:rgb>
+                float inputs:roughness = 0.9
+                token outputs:surface
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @Textures/Rock045Color.png@
+                token inputs:sourceColorSpace = "sRGB"
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float2 inputs:st.connect = </RockTest/Materials/RockColor/TexCoord.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "TexCoord"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        def Material "Floor"
+        {
+            token outputs:surface.connect = </RockTest/Materials/Floor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.3, 0.3, 0.3)
+                float inputs:roughness = 0.9
+                token outputs:surface
+            }
+        }
+    }
+
+    def Camera "Rocks"
+    {
+        float focalLength = 35
+        float verticalAperture = 24
+        float2 clippingRange = (0.05, 100)
+        double3 xformOp:translate = (0.71, 0.7, 2.9)
+        float xformOp:rotateX = -2
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+    }
+
+    def Mesh "Floor" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(-5.22, 0, 6), (6.78, 0, 6), (6.78, 0, -6), (-5.22, 0, -6)]
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </RockTest/Materials/Floor>
+    }
+
+    def Mesh "RockMeasured" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(0, 0, 0), (0.5, 0, 0), (0.5, 1.2, 0), (0, 1.2, 0)]
+        texCoord2f[] primvars:st = [(0, 0), (0.416667, 0), (0.416667, 1), (0, 1)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </RockTest/Materials/RockMeasured>
+    }
+
+    def Mesh "RockHeights" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(0.53, 0, 0), (1.03, 0, 0), (1.03, 1.2, 0), (0.53, 1.2, 0)]
+        texCoord2f[] primvars:st = [(0, 0), (0.416667, 0), (0.416667, 1), (0, 1)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </RockTest/Materials/RockHeights>
+    }
+
+    def Mesh "RockColor" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        point3f[] points = [(1.06, 0, 0), (1.56, 0, 0), (1.56, 1.2, 0), (1.06, 1.2, 0)]
+        texCoord2f[] primvars:st = [(0, 0), (0.416667, 0), (0.416667, 1), (0, 1)] (
+            interpolation = "vertex"
+        )
+        uniform token subdivisionScheme = "none"
+        rel material:binding = </RockTest/Materials/RockColor>
+    }
+}
